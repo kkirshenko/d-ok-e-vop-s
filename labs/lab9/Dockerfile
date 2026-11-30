@@ -1,7 +1,7 @@
 FROM golang:1.26-alpine AS builder
 WORKDIR /src
 COPY main.go .
-RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/palindrome main.go
+RUN mkdir -p /out && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/palindrome main.go
 
 # Required variant-6 runtime: Distroless base.
 FROM gcr.io/distroless/base-debian12:nonroot AS runtime-base
