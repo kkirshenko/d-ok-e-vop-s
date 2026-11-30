@@ -55,13 +55,13 @@ Compose-стек включает три сервиса:
 
     docker compose down
     docker compose up -d
-    curl.exe http://localhost:8080/employees/<ID>
+    curl.exe http://localhost:8081/employees/<ID>
 
 Запись должна сохраниться, поскольку docker compose down удаляет контейнеры и сеть, но оставляет named volume. Для демонстрации удаления данных:
 
     docker compose down -v
     docker compose up --build -d
-    curl.exe -i http://localhost:8080/employees/<ID>
+    curl.exe -i http://localhost:8081/employees/<ID>
 
 После down -v PostgreSQL инициализируется заново, и ранее созданный сотрудник отсутствует. Команду с -v используйте только для демонстрации: она удаляет данные тома.
 
@@ -111,12 +111,12 @@ PostgreSQL healthcheck использует pg_isready. Условие depends_o
 
 Проверка одиночного запроса:
 
-    curl.exe -i http://localhost:8080/healthz
+    curl.exe -i http://localhost:8081/healthz
 
 Быстрая серия запросов из PowerShell:
 
     1..20 | ForEach-Object {
-      curl.exe -s -o NUL -w "%{http_code}" http://localhost:8080/healthz
+      curl.exe -s -o NUL -w "%{http_code}" http://localhost:8081/healthz
     }
 
 В выводе должны встречаться успешные ответы и HTTP 429 при превышении лимита. Для просмотра причин:
