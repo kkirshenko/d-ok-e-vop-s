@@ -55,7 +55,7 @@ Compose-стек включает три сервиса:
 
     docker compose down
     docker compose up -d
-    curl.exe http://localhost:8081/employees/<ID>
+    curl.exe http://localhost:8080/employees/<ID>
 
 Запись должна сохраниться, поскольку docker compose down удаляет контейнеры и сеть, но оставляет named volume. Для демонстрации удаления данных:
 
