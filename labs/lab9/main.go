@@ -7,6 +7,7 @@ import (
  "net/http"
  "os"
  "strings"
+ "time"
  "unicode"
 )
 
@@ -25,16 +26,19 @@ func checkHandler(w http.ResponseWriter,r *http.Request) {
  word:=r.URL.Query().Get("word")
  if strings.TrimSpace(word)=="" { http.Error(w,"query parameter 'word' is required",http.StatusBadRequest); return }
  w.Header().Set("Content-Type","application/json; charset=utf-8")
- _=json.NewEncoder(w).Encode(map[string]bool{"palindrome":isPalindrome(word)})
+ if err:=json.NewEncoder(w).Encode(map[string]bool{"palindrome":isPalindrome(word)}); err!=nil {
+  http.Error(w,"failed to encode response",http.StatusInternalServerError)
+ }
 }
 
 func main() {
  healthcheck:=flag.Bool("healthcheck",false,"check local HTTP health endpoint")
  flag.Parse()
  if *healthcheck {
-  resp,err:=http.Get("http://127.0.0.1:8080/healthz")
+  client:=http.Client{Timeout:2*time.Second}
+  resp,err:=client.Get("http://127.0.0.1:8080/healthz")
   if err!=nil { os.Exit(1) }
-  _=resp.Body.Close()
+  if err:=resp.Body.Close(); err!=nil { os.Exit(1) }
   if resp.StatusCode!=http.StatusOK { os.Exit(1) }
   return
  }
@@ -42,8 +46,10 @@ func main() {
  mux.HandleFunc("/check",checkHandler)
  mux.HandleFunc("/healthz",func(w http.ResponseWriter,r *http.Request) {
   if r.Method!=http.MethodGet { http.Error(w,"method not allowed",http.StatusMethodNotAllowed); return }
-  w.WriteHeader(http.StatusOK); _,_=w.Write([]byte("ok\n"))
+  w.WriteHeader(http.StatusOK)
+  if _,err:=w.Write([]byte("ok\n")); err!=nil { log.Printf("health response write failed: %v",err) }
  })
+ server:=http.Server{Addr:":8080",Handler:mux,ReadHeaderTimeout:5*time.Second}
  log.Println("palindrome service listening on :8080")
- log.Fatal(http.ListenAndServe(":8080",mux))
+ log.Fatal(server.ListenAndServe())
 }
