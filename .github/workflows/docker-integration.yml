@@ -55,6 +55,10 @@ jobs:
           echo "$employee"
           echo "$employee" | jq -e '.full_name == "Docker Integration" and .position == "Engineer"'
 
+          # Nginx allows 5 requests/second with a burst of 2. Let the
+          # per-IP limiter refill before the next API operation.
+          sleep 1
+
       - name: Update employee and verify database row
         env:
           EMPLOYEE_ID: ${{ steps.employee.outputs.id }}
