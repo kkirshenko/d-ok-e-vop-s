@@ -148,3 +148,9 @@ grpcurl -plaintext -import-path . -proto employee.proto \
 - [Лабораторная работа №6](l6.md)
 - [Лабораторная работа №7](l7.md)
 - [Отчёт по Docker (вариант 6)](lab6.md)
+
+
+## Лабораторная работа №11
+
+- [Лабораторная работа №11 — вариант 6: Kubernetes и Ingress](lab11.md)
+- [Манифесты и инструкция запуска](labs/lab11/README.md)
