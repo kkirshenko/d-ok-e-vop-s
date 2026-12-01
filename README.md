@@ -147,10 +147,8 @@ grpcurl -plaintext -import-path . -proto employee.proto \
 
 - [Лабораторная работа №6](l6.md)
 - [Лабораторная работа №7](l7.md)
-- [Отчёт по Docker (вариант 6)](lab6.md)
-
-
-## Лабораторная работа №11
-
+- [Лабораторная работа №8 — запуск с PostgreSQL](#запуск-с-postgresql-лабораторная-8-вариант-6)
+- [Лабораторная работа №9 — вариант 6: Docker и Distroless](lab9.md)
+- [Лабораторная работа №10 — вариант 6: Docker Compose и Nginx Rate Limiting](lab10.md)
 - [Лабораторная работа №11 — вариант 6: Kubernetes и Ingress](lab11.md)
-- [Манифесты и инструкция запуска](labs/lab11/README.md)
+- [Манифесты и инструкция запуска для работы №11](labs/lab11/README.md)
