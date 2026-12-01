@@ -65,11 +65,13 @@
 				
 				<option value="file4">github.com/DocesForg/devops-lab_6-7/http.go (50.0%)</option>
 				
-				<option value="file5">github.com/DocesForg/devops-lab_6-7/main.go (0.0%)</option>
+				<option value="file5">github.com/DocesForg/devops-lab_6-7/labs/lab9/main.go (22.7%)</option>
 				
-				<option value="file6">github.com/DocesForg/devops-lab_6-7/postgres.go (0.0%)</option>
+				<option value="file6">github.com/DocesForg/devops-lab_6-7/main.go (0.0%)</option>
 				
-				<option value="file7">github.com/DocesForg/devops-lab_6-7/service.go (80.0%)</option>
+				<option value="file7">github.com/DocesForg/devops-lab_6-7/postgres.go (0.0%)</option>
+				
+				<option value="file8">github.com/DocesForg/devops-lab_6-7/service.go (80.0%)</option>
 				
 				</select>
 			</div>
@@ -1188,6 +1190,63 @@ func requestLogging(logger *log.Logger, next http.Handler) http.Handler {
 		<pre class="file" id="file5" style="display: none">package main
 
 import (
+ "encoding/json"
+ "flag"
+ "log"
+ "net/http"
+ "os"
+ "strings"
+ "time"
+ "unicode"
+)
+
+func isPalindrome(value string) bool {
+ <span class="cov8" title="1">var runes []rune
+ for _, r := range strings.ToLower(value) </span>{
+  <span class="cov8" title="1">if unicode.IsLetter(r) || unicode.IsNumber(r) </span>{ <span class="cov8" title="1">runes = append(runes, r) }</span>
+ }
+ <span class="cov8" title="1">if len(runes)==0 </span>{ <span class="cov8" title="1">return false }</span>
+ <span class="cov8" title="1">for l,r:=0,len(runes)-1; l&lt;r; l,r=l+1,r-1 </span>{ <span class="cov8" title="1">if runes[l]!=runes[r] </span>{ <span class="cov8" title="1">return false }</span> }
+ <span class="cov8" title="1">return true</span>
+}
+
+func checkHandler(w http.ResponseWriter,r *http.Request) {
+ <span class="cov0" title="0">if r.Method!=http.MethodGet </span>{ <span class="cov0" title="0">http.Error(w,"method not allowed",http.StatusMethodNotAllowed); return }</span>
+ <span class="cov0" title="0">word:=r.URL.Query().Get("word")
+ if strings.TrimSpace(word)=="" </span>{ <span class="cov0" title="0">http.Error(w,"query parameter 'word' is required",http.StatusBadRequest); return }</span>
+ <span class="cov0" title="0">w.Header().Set("Content-Type","application/json; charset=utf-8")
+ if err:=json.NewEncoder(w).Encode(map[string]bool{"palindrome":isPalindrome(word)}); err!=nil </span>{
+  <span class="cov0" title="0">http.Error(w,"failed to encode response",http.StatusInternalServerError)
+</span> }
+}
+
+func main() {
+ <span class="cov0" title="0">healthcheck:=flag.Bool("healthcheck",false,"check local HTTP health endpoint")
+ flag.Parse()
+ if *healthcheck </span>{
+  <span class="cov0" title="0">client:=http.Client{Timeout:2*time.Second}
+  resp,err:=client.Get("http://127.0.0.1:8080/healthz")
+  if err!=nil </span>{ <span class="cov0" title="0">os.Exit(1) }</span>
+  <span class="cov0" title="0">if err:=resp.Body.Close(); err!=nil </span>{ <span class="cov0" title="0">os.Exit(1) }</span>
+  <span class="cov0" title="0">if resp.StatusCode!=http.StatusOK </span>{ <span class="cov0" title="0">os.Exit(1) }</span>
+  <span class="cov0" title="0">return</span>
+ }
+ <span class="cov0" title="0">mux:=http.NewServeMux()
+ mux.HandleFunc("/check",checkHandler)
+ mux.HandleFunc("/healthz",func(w http.ResponseWriter,r *http.Request) </span>{
+  <span class="cov0" title="0">if r.Method!=http.MethodGet </span>{ <span class="cov0" title="0">http.Error(w,"method not allowed",http.StatusMethodNotAllowed); return }</span>
+  <span class="cov0" title="0">w.WriteHeader(http.StatusOK)
+  if _,err:=w.Write([]byte("ok\n")); err!=nil </span>{ <span class="cov0" title="0">log.Printf("health response write failed: %v",err) }</span>
+ })
+ <span class="cov0" title="0">server:=http.Server{Addr:":8080",Handler:mux,ReadHeaderTimeout:5*time.Second}
+ log.Println("palindrome service listening on :8080")
+ log.Fatal(server.ListenAndServe())</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package main
+
+import (
         "context"
         "database/sql"
         "errors"
@@ -1319,7 +1378,7 @@ func envOrDefault(key, fallback string) string {
 }
 </pre>
 		
-		<pre class="file" id="file6" style="display: none">package main
+		<pre class="file" id="file7" style="display: none">package main
 
 import (
         "database/sql"
@@ -1409,7 +1468,7 @@ func (r *PostgresRepository) ChangePosition(id, position string) error {
 }
 </pre>
 		
-		<pre class="file" id="file7" style="display: none">package main
+		<pre class="file" id="file8" style="display: none">package main
 
 import (
         "context"

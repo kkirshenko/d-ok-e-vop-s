@@ -1,0 +1,6 @@
+FROM golang:1.26
+WORKDIR /src
+COPY main.go .
+RUN go build -o /palindrome main.go
+EXPOSE 8080
+CMD ["/palindrome"]
