@@ -189,7 +189,7 @@ kubectl describe ingress employee-service
 Откройте Блокнот от имени администратора и добавьте в файл C:\Windows\System32\drivers\etc\hosts строку:
 
 ```text
-127.0.0.1 app.local
+ip app.local
 ```
 
 Не создавайте повторные одинаковые строки. Затем обновите DNS-кэш:
