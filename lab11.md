@@ -182,7 +182,7 @@ Ingress использует класс nginx и правило для хост�
 Открыть Блокнот от имени администратора и добавить в файл C:\Windows\System32\drivers\etc\hosts:
 
 ```text
-127.0.0.1 app.local
+ip app.local
 ```
 
 Затем выполнить:
