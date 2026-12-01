@@ -152,3 +152,5 @@ grpcurl -plaintext -import-path . -proto employee.proto \
 - [Лабораторная работа №10 — вариант 6: Docker Compose и Nginx Rate Limiting](lab10.md)
 - [Лабораторная работа №11 — вариант 6: Kubernetes и Ingress](lab11.md)
 - [Манифесты и инструкция запуска для работы №11](labs/lab11/README.md)
+
+В лабораторной №10 HTTP API основного Employee Service доступен через Nginx на порту 8080; PostgreSQL находится во внутренней сети Compose, а gRPC опубликован на порту 9090. Локальный файл `.env` исключён из Git.
